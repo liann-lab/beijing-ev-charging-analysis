@@ -62,6 +62,7 @@ def main():
         'raw_valid': monthly.raw_busy/monthly.raw_capacity,
         'valid_station_snapshot_coverage': monthly.available/monthly.slots})
     local = ROOT/'data/processed/urbanev_audit'
+    total.to_parquet(local/'coverage_snapshots.parquet')
     group.to_parquet(local/'occupancy_coverage.parquet')
     (local/'coverage_summary.json').write_text(result.to_json(orient='index', indent=2), encoding='utf-8')
     print(result.to_string(), flush=True)
